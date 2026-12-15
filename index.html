@@ -715,6 +715,7 @@ section.block:has(> .print-opts) + section.block:has(> .print-opts) { border-top
             <span class="seg">
               <label><input type="radio" name="ps-files" value="one"><span>One per student</span></label>
               <label><input type="radio" name="ps-files" value="all"><span>All in one file</span></label>
+              <label id="ps-files-together"><input type="radio" name="ps-files" value="together"><span>Exam + card, one file</span></label>
             </span>
           </fieldset>
           <fieldset class="seg-row" id="ps-title-row">
@@ -731,6 +732,7 @@ section.block:has(> .print-opts) + section.block:has(> .print-opts) { border-top
         <div class="choices tight po-checks" id="page-opts">
             <label class="check"><input type="checkbox" data-po="collate-exams"><span><span class="label">Collate exams</span><span class="sub" data-desc="collate-exams"></span></span></label>
             <label class="check"><input type="checkbox" data-po="collate-answer-cards"><span><span class="label">Collate answer cards</span><span class="sub" data-desc="collate-answer-cards"></span></span></label>
+            <label class="check"><input type="checkbox" data-po="collate-exams-with-cards"><span><span class="label">Collate exams with their answer cards</span><span class="sub" data-desc="collate-exams-with-cards"></span></span></label>
             <label class="check"><input type="checkbox" data-po="title-page"><span><span class="label">Title page</span><span class="sub" data-desc="title-page"></span></span></label>
             <label class="check"><input type="checkbox" data-po="collate-title-pages"><span><span class="label">Collate title pages</span><span class="sub" data-desc="collate-title-pages"></span></span></label>
             <label class="check"><input type="checkbox" data-po="pad-title-page"><span><span class="label">Pad title page <span class="tag duplex">duplex printing</span></span><span class="sub" data-desc="pad-title-page"></span></span></label>

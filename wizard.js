@@ -976,6 +976,8 @@ const PAGE_DESC = {
   "collate-answer-cards": { booklet: "All answer cards in one file, answer_cards.pdf, instead of one file per student.",
     single: "All quizzes in one file, quizzes.pdf (the same as Collate exams for this layout).",
     duplex: "All folded answer cards in one file, answer_cards.pdf." },
+  "collate-exams-with-cards": { booklet: "One file, exams.pdf: each student's exam followed by their own answer cards, ready to hand out as printed. The pad options still apply.",
+    single: null, merged: null, duplex: null },
   "title-page": { booklet: "Each booklet starts with a title page: the quiz title and the student's name, number and seat.",
     single: null, duplex: "Always on for folded booklets: page 1 is the title page.",
     merged: "A title page before each quiz, with the quiz title and instructions (it is not scanned). Without it the instructions are printed above the questions on the first sheet." },
@@ -1010,9 +1012,14 @@ function showPageOptions() {
     else if (box.dataset.po === "title-page" && box.disabled && !off) box.checked = false;
     if (box.dataset.po === "pad-title-page" && (kind === "booklet" || kind === "merged") && !titles) { off = true; }
     if (kind === "merged" && box.dataset.po === "collate-title-pages") { off = true; box.checked = false; }
+    // exams with their cards, or the exams and the cards each in a file of their own: not both
+    if (["collate-exams", "collate-answer-cards"].includes(box.dataset.po) && poBox("collate-exams-with-cards").checked && kind === "booklet") {
+      off = true; box.checked = false;
+    }
     box.disabled = off;
     box.closest("label").classList.toggle("off", off);
     // options that mean nothing for this layout are not shown at all
+    if (box.dataset.po === "collate-exams-with-cards" && kind !== "booklet") box.checked = false;
     const na = d === null || d === false || (kind === "duplex" && box.dataset.po === "collate-title-pages") ||
       (kind === "merged" && box.dataset.po === "collate-title-pages") || (kind === "duplex" && box.dataset.po === "title-page") ||
       // one document is both quiz and card: the exam options alone, which mean the same as the card ones
@@ -1036,11 +1043,13 @@ let duplexWanted = false;     // stays on while titles come and go, so their pad
 
 function showPrintSimple() {
   const kind = layoutKind();
-  const collates = ["collate-exams", "collate-answer-cards"].filter(poUsable);
-  const on = collates.filter((po) => poBox(po).checked).length;
+  const together = poShown("collate-exams-with-cards") && poBox("collate-exams-with-cards").checked;
+  const collates = ["collate-exams", "collate-answer-cards"].filter((po) => poShown(po));
+  const on = together ? 0 : collates.filter((po) => poBox(po).checked).length;
   $("ps-files-row").hidden = !collates.length;
+  $("ps-files-together").hidden = !poShown("collate-exams-with-cards");
   for (const r of document.querySelectorAll('input[name="ps-files"]'))
-    r.checked = r.value === "all" ? collates.length > 0 && on === collates.length : on === 0;
+    r.checked = r.value === "together" ? together : r.value === "all" ? !together && collates.length > 0 && on === collates.length : !together && on === 0;
   const titleShown = poShown("title-page");
   const sepShown = poShown("collate-title-pages");
   $("ps-title-row").hidden = !titleShown;
@@ -1067,7 +1076,8 @@ function setPads(on) {
 }
 for (const r of document.querySelectorAll('input[name="ps-files"]')) r.addEventListener("change", () => {
   if (!r.checked) return;
-  for (const po of ["collate-exams", "collate-answer-cards"]) if (poUsable(po)) poBox(po).checked = r.value === "all";
+  if (poShown("collate-exams-with-cards")) poBox("collate-exams-with-cards").checked = r.value === "together";
+  for (const po of ["collate-exams", "collate-answer-cards"]) if (poShown(po)) poBox(po).checked = r.value === "all";
   showPageOptions(); update();
 });
 for (const r of document.querySelectorAll('input[name="ps-title"]')) r.addEventListener("change", () => {
