@@ -639,7 +639,8 @@ const PO = {
   spacing: ["po-spacing", "--question-spacing"], optionSpacing: ["po-option-spacing", "--option-spacing"],
   optionSize: ["po-option-size", "--option-font-size"], calc: ["po-calc", "--calculated-instructions"],
   fill: ["po-fill", "--fill-blank-instructions"], blank: ["po-blank", "--fill-blank-text"],
-  multi: ["po-multi", "--multiple-answer-instructions"],
+  multi: ["po-multi", "--multiple-answer-instructions"], match: ["po-match", "--matching-instructions"],
+  order: ["po-order", "--ordering-instructions"],
   width: ["po-width", "--answer-width"], shading: ["po-shading", "--cell-shading"],
 };
 const SIDES = ["left", "right", "top", "bottom"];
@@ -668,6 +669,22 @@ const STANDARD = {
   },
   fill: { en: () => "Write your answer in the box on the answer card.", fr: () => "Écrivez votre réponse dans la case de la carte-réponse." },
   multi: { en: () => "Select all that apply.", fr: () => "Plusieurs réponses possibles." },
+  match: {
+    en: () => "For each item, write the number of its answer in the item's box on the answer card.",
+    fr: () => "Pour chaque élément, écrivez le numéro de sa réponse dans la case de l'élément sur la carte-réponse.",
+  },
+  matchMerged: {
+    en: () => "Write the number of each item's answer in the box beside it.",
+    fr: () => "Écrivez le numéro de la réponse de chaque élément dans la case à côté.",
+  },
+  order: {
+    en: () => "Write each item's position in its box on the answer card: 1 = first … N = last.",
+    fr: () => "Écrivez la position de chaque élément dans sa case sur la carte-réponse : 1 = premier … N = dernier.",
+  },
+  orderMerged: {
+    en: () => "Write each item's position in the box beside it: 1 = first … N = last.",
+    fr: () => "Écrivez la position de chaque élément dans la case à côté : 1 = premier … N = dernier.",
+  },
 };
 const standardText = (which) => STANDARD[which][printLang](decimalMark() === "comma");
 
@@ -1090,6 +1107,8 @@ function showPrintDefaults() {
   $("po-calc").placeholder = merged ? tr("(none on merged sheets: the header says how to answer)") : standardText("calc");
   $("po-fill").placeholder = merged ? tr("(none on merged sheets: the header says how to answer)") : standardText("fill");
   $("po-multi").placeholder = merged ? tr("(none on merged sheets)") : standardText("multi");
+  $("po-match").placeholder = standardText(merged ? "matchMerged" : "match");
+  $("po-order").placeholder = standardText(merged ? "orderMerged" : "order");
   const iso = paper === "iso";
   const w = layout.id === "merged1" ? "180pt" : layout.id === "merged2" ? "90pt" : iso ? "91pt" : "95pt";
   $("po-width").placeholder = w;
@@ -1222,7 +1241,7 @@ const TUNE_GROUPS = {
   text: ["--font", "--option-font", "--font-size", "--margin", "--margin-left", "--margin-right", "--margin-top", "--margin-bottom",
     "--question-spacing", "--option-spacing", "--option-font-size", "--option-dot", "--option-letters", "--option-columns", "--show-points"],
   instr: ["--no-quiz-instructions", "--calculated-instructions", "--fill-blank-instructions", "--fill-blank-text", "--multiple-answer-instructions",
-    "--answer-card-instructions"],
+    "--matching-instructions", "--ordering-instructions", "--answer-card-instructions"],
   answer: ["--answer-width", "--cell-shading", "--essay-space", "--essay-space-all", "--no-option-pad", "--question-rules"],
   lang: ["--print-language", "--decimal-mark", "--csv-separator"],
   adv: ["--qr-quality", "--seed"],
@@ -1493,7 +1512,7 @@ const HANDLED_OPTIONS = new Set(["--page-size", "--columns", "--quiz", "--varian
   "--class-list", "--output", "-o", "--student-id-column", "--add-qr-field", "--seat-labels", "--add-attendance-field",
   "--attendance-sort", "--attendance-orientation", "--margin", "--font", "--font-size", "--question-spacing", "--option-spacing", "--option-font",
   "--option-letters", "--cjk-region", "--print-language", "--decimal-mark", "--csv-separator", "--option-font-size",
-  "--option-columns", "--calculated-instructions", "--fill-blank-instructions", "--fill-blank-text", "--multiple-answer-instructions", "--margin-left",
+  "--option-columns", "--calculated-instructions", "--fill-blank-instructions", "--fill-blank-text", "--multiple-answer-instructions", "--matching-instructions", "--ordering-instructions", "--margin-left",
   "--margin-right", "--margin-top", "--margin-bottom", "--answer-width", "--cell-shading", "--answer-card-instructions",
   "--page-options", "--qr-quality", "--seed", "--password", "--ignore-item-banks", "--randomize-seats", "--no-option-pad",
   "--show-points", "--no-quiz-instructions", "--option-dot", "--essay-space", "--essay-space-all", "--question-rules"]);

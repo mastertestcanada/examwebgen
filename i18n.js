@@ -563,6 +563,8 @@ const I18N = {
 "Calculated question instructions:": "Consigne des questions calculées :",
 "Fill-in-the-blank instructions:": "Consigne des textes à trous :",
 "Multiple-answer instructions:": "Consigne des questions à réponses multiples :",
+"Matching instructions:": "Consigne des questions d'association :",
+"Ordering instructions:": "Consigne des questions de mise en ordre :",
 "Language Options": "Options de langue",
 "Print language, decimal point, csv delimiter": "Langue d'impression, séparateur décimal, délimiteur CSV",
 "Places a thin grey line between one question and the next. On merged exams this helps students align the question with the answer area.": "Place un trait gris fin entre une question et la suivante. Sur les examens fusionnés, il aide les étudiants à aligner la question et sa zone de réponse.",
