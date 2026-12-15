@@ -1,5 +1,5 @@
 {
- "version": "0.5.44",
+ "version": "0.5.45",
  "pyodide": "pyodide/",
  "pyodide_version": "0.29.5",
  "packages": [
@@ -12,28 +12,11 @@
  ],
  "wheels": [
   "pypdf-6.21.4-py3-none-any.whl",
-  "reportlab-5.1.0-py3-none-any.whl",
+  "reportlab-5.1.3-py3-none-any.whl",
   "segno-1.6.6-py3-none-any.whl"
  ],
- "app": "app-0.5.44.zip",
- "cjk": {
-  "sc": {
-   "file": "fonts/cjk/NotoSansCJK-sc.ttf.gz",
-   "bytes": 11064692
-  },
-  "tc": {
-   "file": "fonts/cjk/NotoSansCJK-tc.ttf.gz",
-   "bytes": 11087240
-  },
-  "jp": {
-   "file": "fonts/cjk/NotoSansCJK-jp.ttf.gz",
-   "bytes": 11108367
-  },
-  "kr": {
-   "file": "fonts/cjk/NotoSansCJK-kr.ttf.gz",
-   "bytes": 11085631
-  }
- },
+ "app": "app-0.5.45.zip",
+ "cjk": {},
  "fonts": {
   "Open Sans": [
    "OpenSans-Bold.ttf",
