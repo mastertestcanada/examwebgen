@@ -16,7 +16,24 @@
   "segno-1.6.6-py3-none-any.whl"
  ],
  "app": "app-0.5.45.zip",
- "cjk": {},
+ "cjk": {
+  "sc": {
+   "file": "fonts/cjk/NotoSansCJK-sc.ttf.gz",
+   "bytes": 11064692
+  },
+  "tc": {
+   "file": "fonts/cjk/NotoSansCJK-tc.ttf.gz",
+   "bytes": 11087240
+  },
+  "jp": {
+   "file": "fonts/cjk/NotoSansCJK-jp.ttf.gz",
+   "bytes": 11108367
+  },
+  "kr": {
+   "file": "fonts/cjk/NotoSansCJK-kr.ttf.gz",
+   "bytes": 11085631
+  }
+ },
  "fonts": {
   "Open Sans": [
    "OpenSans-Bold.ttf",
